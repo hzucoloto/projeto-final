@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Nome da empresa] | Bananas do pé até o seu mercado</title>
+  <!-- 1º Bootstrap, 2º o seu CSS (o seu vence no empate) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- MENU: navbar da documentação do Bootstrap, adaptada -->
+  <header>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">  <!-- expand-lg: menu aberto a partir de 992px -->
+      <div class="container">
+        <a class="navbar-brand" href="index.html">[Nome da empresa]</a>
+
+        <!-- Botão hambúrguer: só aparece abaixo de 992px -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#menu-principal"
+                aria-controls="menu-principal" aria-expanded="false"
+                aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- O que abre/fecha: o data-bs-target do botão aponta para este id -->
+        <div class="collapse navbar-collapse" id="menu-principal">
+          <ul class="navbar-nav ms-auto">  <!-- ms-auto: empurra os links para a direita -->
+            <li class="nav-item"><a class="nav-link" href="#historia">História</a></li>
+            <li class="nav-item"><a class="nav-link" href="#producao">Produção</a></li>
+            <li class="nav-item"><a class="nav-link" href="#distribuicao">Distribuição</a></li>
+            <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+            <li class="nav-item"><a class="nav-link" href="contato.html">Orçamento</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. ABERTURA -->
+    <section class="abertura py-5 text-center">  <!-- py-5: espaço em cima e embaixo -->
+      <div class="container">
+        <h1>[Frase de abertura: do pé até o seu mercado desde [ano]]</h1>
+        <p class="lead">[Uma linha sobre o que a empresa faz]</p>
+        <a href="contato.html" class="btn btn-success btn-lg">Pedir orçamento</a>
+      </div>
+    </section>
+
+    <!-- 2. QUEM SOMOS: 3 cards (12 colunas no celular, 4 no PC) -->
+    <section class="container py-5">
+      <h2 class="text-center mb-4">Quem somos</h2>
+      <div class="row g-4">
+        <article id="historia" class="col-12 col-lg-4">
+          <h3>História</h3>
+          <p>[Quem fundou, como começou, a família]</p>
+        </article>
+        <article id="producao" class="col-12 col-lg-4">
+          <h3>Produção</h3>
+          <p>[Como planta e colhe, cuidado com a qualidade]</p>
+        </article>
+        <article id="distribuicao" class="col-12 col-lg-4">
+          <h3>Distribuição</h3>
+          <p>[Caminhão, frequência de entrega, regiões]</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. GALERIA: as fotos entram depois -->
+    <section id="galeria" class="container py-5">
+      <h2 class="text-center mb-4">Galeria</h2>
+      <p class="text-center">[Fotos da plantação e das instalações]</p>
+    </section>
+
+    <!-- 4. FALAS DE CLIENTES: só se houver falas reais e autorizadas -->
+  </main>
+
+  <footer class="py-4 text-center bg-body-tertiary">
+    <p class="mb-0">[Nome da empresa] · [Cidade/UF] · [Telefone/WhatsApp]</p>
+  </footer>
+
+  <!-- JS do Bootstrap: é ele que faz o hambúrguer abrir e fechar -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
