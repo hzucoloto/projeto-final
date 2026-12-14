@@ -1,0 +1,75 @@
+/* =========================================================
+   projeto-final/css/style.css
+   Identidade da empresa POR CIMA do Bootstrap.
+   Ordem: 1) paleta  2) base  3) componentes  4) seções
+   ========================================================= */
+
+/* 1) PALETA ------------------------------------------------
+   Variáveis CSS: mude a cor aqui e o site inteiro muda junto.
+   Cores provisórias: se a empresa tiver logo, tire as cores dele. */
+:root {
+  --cor-banana: #f4c430;   /* amarelo da banana madura: destaque, botões */
+  --cor-folha: #2f6b2f;    /* verde da folha: navbar, títulos */
+  --cor-terra: #4a3424;    /* marrom da terra: texto e rodapé */
+  --cor-creme: #fff8e1;    /* fundo claro das seções alternadas */
+}
+
+/* 2) BASE -------------------------------------------------- */
+body {
+  color: var(--cor-terra);
+}
+
+.titulo-secao {
+  color: var(--cor-folha);
+  font-weight: 700;
+}
+
+/* 3) COMPONENTES (classes nossas ao lado das do Bootstrap) - */
+
+/* Navbar: o Bootstrap cuida do layout; nós, só da cor */
+.navbar-banana {
+  background-color: var(--cor-folha);
+}
+
+/* Botão: usamos .btn (formato do Bootstrap) + .btn-banana (nossa cor) */
+.btn-banana {
+  background-color: var(--cor-banana);
+  color: var(--cor-terra);
+  font-weight: 600;
+  border: none;
+}
+
+.btn-banana:hover,
+.btn-banana:focus {
+  background-color: #e0ae17;  /* um tom mais escuro no hover */
+  color: var(--cor-terra);
+}
+
+.card-contato {
+  background-color: var(--cor-creme);
+}
+
+/* 4) SEÇÕES ------------------------------------------------ */
+
+/* Hero (faixa de abertura do index.html).
+   O gradiente escurece a foto para o texto branco ficar legível. */
+.hero {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    url("../img/plantacao.jpg") center / cover no-repeat;
+  /* ../ porque o CSS está dentro da pasta css/ e a foto em img/ */
+  color: #fff;
+  min-height: 70vh;          /* 70% da altura da tela */
+  display: flex;
+  align-items: center;       /* centraliza o conteúdo na vertical */
+}
+
+/* Seções alternadas com fundo creme (use em <section class="secao-alt">) */
+.secao-alt {
+  background-color: var(--cor-creme);
+}
+
+.rodape {
+  background-color: var(--cor-terra);
+  color: var(--cor-creme);
+}
