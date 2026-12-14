@@ -1,75 +1,171 @@
 /* =========================================================
    projeto-final/css/style.css
-   Identidade da empresa POR CIMA do Bootstrap.
+   Identidade da Frutas Santa Rita POR CIMA do Bootstrap.
+   Estilo tirado da logo: oliva + amarelo, contorno preto
+   e sombra deslocada (cara de desenho).
    Ordem: 1) paleta  2) base  3) componentes  4) seções
+          5) fotos  6) responsividade
    ========================================================= */
 
 /* 1) PALETA ------------------------------------------------
-   Variáveis CSS: mude a cor aqui e o site inteiro muda junto.
-   Cores provisórias: se a empresa tiver logo, tire as cores dele. */
+   Cores tiradas da logo (img/logo.png). */
 :root {
-  --cor-banana: #f4c430;   /* amarelo da banana madura: destaque, botões */
-  --cor-folha: #2f6b2f;    /* verde da folha: navbar, títulos */
-  --cor-terra: #4a3424;    /* marrom da terra: texto e rodapé */
-  --cor-creme: #fff8e1;    /* fundo claro das seções alternadas */
+  --cor-oliva: #a3974f;         /* fundo da logo: navbar e rodapé */
+  --cor-oliva-escura: #5c5427;  /* títulos (lê bem sobre o creme) */
+  --cor-banana: #ffea78;        /* banana da logo: botões e destaques */
+  --cor-contorno: #1f1a14;      /* contorno e sombra, como na logo */
+  --cor-creme: #fff8e1;         /* fundo das seções alternadas */
+  --fonte-titulo: "Chewy", cursive;          /* parecida com a da logo */
+  --fonte-texto: "Nunito", system-ui, sans-serif;
 }
 
 /* 2) BASE -------------------------------------------------- */
 body {
-  color: var(--cor-terra);
+  font-family: var(--fonte-texto);
+  color: var(--cor-contorno);
+}
+
+/* Todos os títulos com a fonte da logo */
+h1, h2, h3, .h4, .h5 {
+  font-family: var(--fonte-titulo);
+  font-weight: 400;        /* a Chewy já é grossa; negrito deixaria borrada */
+  letter-spacing: 0.5px;
 }
 
 .titulo-secao {
-  color: var(--cor-folha);
-  font-weight: 700;
+  color: var(--cor-oliva-escura);
 }
 
 /* 3) COMPONENTES (classes nossas ao lado das do Bootstrap) - */
 
-/* Navbar: o Bootstrap cuida do layout; nós, só da cor */
+/* Navbar: mesma cor do fundo da logo, links escuros (contraste) */
 .navbar-banana {
-  background-color: var(--cor-folha);
+  background-color: var(--cor-oliva);
+  border-bottom: 3px solid var(--cor-contorno);
 }
 
-/* Botão: usamos .btn (formato do Bootstrap) + .btn-banana (nossa cor) */
+.navbar-banana .nav-link {
+  color: var(--cor-contorno);
+  font-weight: 700;
+}
+
+.navbar-banana .nav-link:hover,
+.navbar-banana .nav-link.active {
+  color: #fff;
+  text-shadow: 1px 1px 0 var(--cor-contorno);
+}
+
+/* Botão no estilo da logo: amarelo, contorno e sombra deslocada */
 .btn-banana {
   background-color: var(--cor-banana);
-  color: var(--cor-terra);
-  font-weight: 600;
-  border: none;
+  color: var(--cor-contorno);
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  border: 3px solid var(--cor-contorno);
+  box-shadow: 4px 4px 0 var(--cor-contorno);
+  transition: transform 0.1s, box-shadow 0.1s;
 }
 
+/* Ao passar o mouse, o botão "afunda" (a sombra diminui) */
 .btn-banana:hover,
 .btn-banana:focus {
-  background-color: #e0ae17;  /* um tom mais escuro no hover */
-  color: var(--cor-terra);
+  background-color: var(--cor-banana);
+  color: var(--cor-contorno);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--cor-contorno);
+}
+
+/* Card no estilo da logo (use no lugar de "border-0 shadow-sm") */
+.card-banana {
+  border: 3px solid var(--cor-contorno);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--cor-contorno);
+  overflow: hidden;        /* a foto do topo respeita o canto arredondado */
 }
 
 .card-contato {
-  background-color: var(--cor-creme);
+  background-color: var(--cor-banana);
+}
+
+/* Logo na navbar: só a altura; width: auto mantém a proporção */
+.logo-navbar {
+  height: 44px;
+  width: auto;
+  border-radius: 6px;
 }
 
 /* 4) SEÇÕES ------------------------------------------------ */
 
-/* Hero (faixa de abertura do index.html).
-   O gradiente escurece a foto para o texto branco ficar legível. */
+/* Hero: o gradiente escurece a foto para o texto ficar legível */
 .hero {
   background:
-    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
     url("../img/plantacao.jpg") center / cover no-repeat;
-  /* ../ porque o CSS está dentro da pasta css/ e a foto em img/ */
+  /* ../ porque o CSS está na pasta css/ e a foto em img/ */
   color: #fff;
-  min-height: 70vh;          /* 70% da altura da tela */
+  min-height: 50vh;
   display: flex;
-  align-items: center;       /* centraliza o conteúdo na vertical */
+  align-items: center;
 }
 
-/* Seções alternadas com fundo creme (use em <section class="secao-alt">) */
+/* Título do hero igual às letras da logo:
+   branco, contorno preto e sombra deslocada */
+.hero h1 {
+  font-size: 2.2rem;
+  color: #fff;
+  text-shadow:
+    -2px -2px 0 var(--cor-contorno),
+     2px -2px 0 var(--cor-contorno),
+    -2px  2px 0 var(--cor-contorno),
+     2px  2px 0 var(--cor-contorno),
+     5px  5px 0 var(--cor-contorno);
+}
+
 .secao-alt {
   background-color: var(--cor-creme);
 }
 
 .rodape {
-  background-color: var(--cor-terra);
-  color: var(--cor-creme);
+  background-color: var(--cor-oliva);
+  color: var(--cor-contorno);
+  font-weight: 700;
+  border-top: 3px solid var(--cor-contorno);
+}
+
+/* 5) FOTOS -------------------------------------------------
+   object-fit: cover recorta sem distorcer. */
+img {
+  max-width: 100%;   /* nunca passa da tela (sem rolagem horizontal) */
+  height: auto;
+}
+
+.card-foto {
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 3px solid var(--cor-contorno);
+}
+
+.galeria-foto {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 3px solid var(--cor-contorno);
+  box-shadow: 4px 4px 0 var(--cor-contorno);
+}
+
+/* 6) RESPONSIVIDADE (mobile-first) -------------------------
+   O estilo acima vale para o celular; a @media ajusta a partir
+   de 992px (o mesmo "lg" do Bootstrap). */
+@media (min-width: 992px) {
+  .hero {
+    min-height: 70vh;
+  }
+
+  .hero h1 {
+    font-size: 3.8rem;
+  }
+
+  .logo-navbar {
+    height: 56px;
+  }
 }
